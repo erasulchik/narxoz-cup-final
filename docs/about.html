@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Narxoz Cup</title>
+  <meta name="description" content="The story and opening hours of the Narxoz University canteen.">
+  <link rel="icon" href="img/cup.svg">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/holiday.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/order.js" defer></script>
+  <script src="js/about.js" defer></script>
+  <script src="js/newyear.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="img/cup.svg" width="45" height="42" alt="">Narxoz&nbsp;<span>Cup</span></a>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="main-nav"><i></i><i></i><i></i><span class="sr-only">Toggle menu</span></button>
+      <nav class="nav" id="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html" class="active" aria-current="page">About</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="season-switch" id="snow-toggle" aria-label="New Year decorations" aria-pressed="true">
+          <span data-icon="snowflake" aria-hidden="true"></span><span class="switch-name">New Year</span><span class="switch-track" aria-hidden="true"></span>
+        </button>
+        <button class="theme-btn" id="theme-toggle" aria-label="Switch theme"></button>
+        <button class="btn order-btn" id="order-bar" aria-haspopup="dialog"><span data-icon="bag" aria-hidden="true"></span><span>My order</span><b id="order-count">0</b></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div style="text-align:center;background:#fff1cf;color:#493210;padding:7px 12px;font-size:.9rem">Student demo · Messages and reservations are simulated</div>
+
+    <section class="section bg-butter">
+      <div class="container">
+        <div class="story-head">
+          <h1>Our campus canteen</h1>
+        </div>
+        <figure class="story-photo" style="margin:0">
+          <img src="img/about.jpg" alt="Entrance to Narxoz University" width="1600" height="700">
+        </figure>
+        <div class="story-text">
+          <p>Narxoz Cup began with a simple idea: a university day is long, and a good meal should not cost half your break. We cook on campus, from scratch, every morning.</p>
+          <p>Our menu mixes Kazakh classics like plov and manty with quick modern food for the days when you only have ten minutes. Coffee is made fresh to order and sweets are baked daily.</p>
+          <p>We keep prices fair, tables clean and the queue moving. Tell us what you would like to see on the menu, because the best ideas come from the people who eat here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-olive" aria-labelledby="numbers-title">
+      <div class="container">
+        <div class="section-head"><h2 id="numbers-title">The canteen in numbers</h2></div>
+        <div class="counters">
+          <div class="counter"><strong data-target="300">300</strong><span>lunches served every day</span></div>
+          <div class="counter"><strong data-target="13">13</strong><span>items on today's menu</span></div>
+          <div class="counter"><strong data-target="5">5</strong><span>minutes to get your order</span></div>
+          <div class="counter"><strong data-target="6">6</strong><span>days a week we are open</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-oat" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="gallery-title">A look inside</h2>
+          <p>Use the arrows, the small photos or the arrow keys on your keyboard.</p>
+        </div>
+        <div class="gallery" id="gallery" role="region" tabindex="0" aria-label="Photo gallery">
+          <div class="gallery-stage">
+            <button type="button" class="cal-nav gallery-arrow prev" id="gallery-prev" aria-label="Previous photo">&lsaquo;</button>
+            <figure>
+              <img class="gallery-photo" id="gallery-photo" src="img/hero.jpg" alt="" width="1200" height="675">
+              <figcaption id="gallery-caption"></figcaption>
+            </figure>
+            <button type="button" class="cal-nav gallery-arrow next" id="gallery-next" aria-label="Next photo">&rsaquo;</button>
+          </div>
+          <ul class="gallery-thumbs" id="gallery-thumbs"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-cherry" id="hours">
+      <div class="container">
+        <div class="section-head">
+          <h2>Opening hours</h2>
+          <p>Come by between lectures. Hot meals stop an hour before we close.</p>
+          <p class="open-status" data-open-status role="status"></p>
+        </div>
+        <div class="table-wrap">
+          <table class="hours">
+            <thead><tr><th scope="col">Day</th><th scope="col">Open</th><th scope="col">Hot meals until</th></tr></thead>
+            <tbody>
+              <tr data-days="1,2,3,4,5"><th scope="row">Monday to Friday</th><td>08:00-19:00</td><td>18:00</td></tr>
+              <tr data-days="6"><th scope="row">Saturday</th><td>09:00-15:00</td><td>14:00</td></tr>
+              <tr data-days="0"><th scope="row">Sunday</th><td class="closed">Closed</td><td>-</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="holiday-scene" hidden>
+      <div class="wishes">
+        <p>Happy New Year!</p>
+        <strong>2027</strong>
+        <a class="btn" href="events.html?season=newyear#schedule">Festive events <span data-icon="right" aria-hidden="true"></span></a>
+      </div>
+      <div class="holiday-tree" aria-hidden="true"></div>
+    </div>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="logo" href="index.html"><img src="img/cup.svg" width="45" height="42" alt="">Narxoz&nbsp;<span>Cup</span></a><p>Campus canteen at Narxoz University<br>Zhandosov St 55, Almaty</p></div>
+        <nav aria-label="Footer"><h3>Explore</h3>
+          <a href="menu.html">Menu</a> <a href="about.html">About</a> <a href="events.html">Events</a> <a href="contact.html">Contact</a>
+        </nav>
+        <div><h3>Opening hours</h3><p>Mon–Fri &nbsp; 08:00–19:00<br>Saturday &nbsp; 09:00–15:00<br>Sunday &nbsp; Closed</p></div>
+        <div><h3>Get in touch</h3><a href="mailto:cup@narxoz.kz">cup@narxoz.kz</a><a href="tel:+77470000000">+7 747 000 00 00</a>
+
+        </div>
+      </div>
+      <p class="copyright">© 2026 Narxoz Cup</p>
+    </div>
+  </footer>
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top"><span data-icon="up" aria-hidden="true"></span></button>
+  <dialog class="dialog" id="order-dialog" aria-labelledby="order-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" id="order-close" aria-label="Close"><span data-icon="close" aria-hidden="true"></span></button>
+      <h2 id="order-title">My order</h2>
+      <p id="order-note"></p>
+      <ul class="order-lines" id="order-lines"></ul>
+      <p id="order-savings" hidden></p>
+      <p id="order-total" aria-live="polite"></p>
+      <div class="btn-row">
+        <a class="btn" href="menu.html">Browse menu <span data-icon="right" aria-hidden="true"></span></a>
+        <button class="link-btn" id="order-clear">Clear order</button>
+      </div>
+      <a class="group-link" href="contact.html?topic=group">Ask about a group order</a>
+    </div>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

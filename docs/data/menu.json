@@ -1,0 +1,119 @@
+[
+  {
+    "id": 1,
+    "name": "Beef plov",
+    "price": 1550,
+    "category": "hot",
+    "description": "Rice, carrot, beef and garlic",
+    "image": "img/dish-1.jpg",
+    "oldPrice": 1800
+  },
+  {
+    "id": 2,
+    "name": "Lagman",
+    "price": 1450,
+    "category": "hot",
+    "description": "Pulled noodles, beef and peppers",
+    "image": "img/dish-2.jpg",
+    "oldPrice": 1700
+  },
+  {
+    "id": 3,
+    "name": "Manty, 5 pieces",
+    "price": 1350,
+    "category": "hot",
+    "description": "Steamed dumplings with onion and lamb",
+    "image": "img/dish-3.jpg",
+    "oldPrice": 1600
+  },
+  {
+    "id": 4,
+    "name": "Chicken burger",
+    "price": 1600,
+    "category": "hot",
+    "description": "Crispy chicken, salad and fries",
+    "image": "img/dish-4.jpg",
+    "oldPrice": 1900
+  },
+  {
+    "id": 5,
+    "name": "Soup of the day",
+    "price": 950,
+    "category": "hot",
+    "description": "Ask at the counter, with bread",
+    "image": "img/dish-15.webp",
+    "oldPrice": 1100
+  },
+  {
+    "id": 6,
+    "name": "Americano",
+    "price": 700,
+    "category": "drink",
+    "description": "Double shot, hot water",
+    "oldPrice": 800,
+    "image": "img/dish-16.webp"
+  },
+  {
+    "id": 7,
+    "name": "Latte",
+    "price": 950,
+    "category": "drink",
+    "description": "Espresso with steamed milk",
+    "image": "img/dish-5.jpg",
+    "oldPrice": 1100
+  },
+  {
+    "id": 8,
+    "name": "Black tea",
+    "price": 350,
+    "category": "drink",
+    "description": "Free refill with any lunch",
+    "oldPrice": 400,
+    "image": "img/dish-18.webp"
+  },
+  {
+    "id": 9,
+    "name": "Baursaks, 6 pieces",
+    "price": 600,
+    "category": "sweet",
+    "description": "Warm, fried to order",
+    "oldPrice": 700,
+    "image": "img/dish-19.webp"
+  },
+  {
+    "id": 10,
+    "name": "Cheesecake",
+    "price": 1000,
+    "category": "sweet",
+    "description": "Baked daily, berry sauce",
+    "image": "img/combo-3.jpg",
+    "oldPrice": 1200
+  },
+  {
+    "id": 11,
+    "name": "Student Lunch",
+    "price": 2150,
+    "oldPrice": 2500,
+    "category": "combo",
+    "description": "Soup of the day, bread and black tea",
+    "image": "img/dish-15.webp"
+  },
+  {
+    "id": 12,
+    "name": "Hearty Plate",
+    "price": 2450,
+    "oldPrice": 2900,
+    "category": "combo",
+    "description": "Plov or lagman, salad and fruit compote",
+    "image": "img/plov.webp"
+  },
+  {
+    "id": 13,
+    "name": "Coffee Break",
+    "price": 1350,
+    "oldPrice": 1600,
+    "category": "combo",
+    "description": "Coffee with cheesecake or six baursaks",
+    "image": "img/combo-3.jpg"
+  }
+]
