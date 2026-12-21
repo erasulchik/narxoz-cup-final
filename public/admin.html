@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Admin | Narxoz Cup</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    main { max-width: 720px; margin: auto; padding: 1rem; overflow-wrap: anywhere; }
+    form label { display: block; margin-top: .6rem; }
+    form input, form select, form textarea { width: 100%; padding: .5rem; font: inherit; }
+    li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    h2 { margin-top: 30px; font-size: 30px; }
+    button { margin-top: 12px; }
+    li button, main a { color: var(--red); font-weight: 700; }
+    .season-field { display: flex; align-items: center; gap: 9px; margin: 16px 0; }
+    .season-field input { width: 20px; height: 20px; accent-color: var(--fill); }
+    #logout { margin-left: 20px; }
+    #dashboard ul:empty::after { content: "No entries yet."; color: var(--muted); }
+    #dashboard li { display: flex; align-items:center; gap: 12px; justify-content: space-between; }
+    #dashboard li button { margin-top:0; }
+    #status { margin-top: 16px; }
+  </style>
+  <script src="js/admin.js" defer></script>
+
+</head>
+<body>
+  <main>
+    <h1>Admin</h1>
+    <p><a href="index.html">Back to the website</a></p>
+    <form id="login"><label for="key">Admin key</label>
+      <input type="password" id="key" required autocomplete="current-password">
+      <button class="btn">Sign in</button>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="dashboard" hidden>
+    <button id="reload" class="btn">Refresh lists</button>
+    <button id="logout" class="link-btn">Sign out</button>
+    <h2>Messages from visitors</h2>
+    <ul id="messages"></ul>
+    <h2>Reservations</h2>
+    <ul id="bookings"></ul>
+    <h2>Add an event</h2>
+    <form id="add-form">
+      <label for="title">Title</label><input id="title" name="title" maxlength="100" required>
+      <label for="category">Category</label><select id="category" name="category"><option>study</option><option>food</option><option>music</option><option>social</option></select>
+      <label class="season-field"><input type="checkbox" id="new-year" name="newYear"> New Year event</label>
+      <label for="date">Date</label><input type="date" id="date" name="date" required>
+      <label for="time">Time</label><input type="time" id="time" name="time" required>
+      <label for="place">Place</label><input id="place" name="place" maxlength="60" required>
+      <label for="capacity">Seats</label><input type="number" id="capacity" name="capacity" min="1" max="500" required>
+      <label for="image">Image</label><input id="image" name="image" value="img/hero.jpg">
+      <label for="description">Description</label><textarea id="description" name="description" required></textarea>
+      <button class="btn" type="submit">Add event</button>
+    </form>
+    <h2>Events</h2>
+    <ul id="events"></ul>
+    </section>
+  </main>
+</body>
+</html>

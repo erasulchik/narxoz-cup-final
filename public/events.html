@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | Narxoz Cup</title>
+  <meta name="description" content="Upcoming events and student offers at the Narxoz University canteen.">
+  <link rel="icon" href="img/cup.svg">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/holiday.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/order.js" defer></script>
+  <script src="js/events.js" defer></script>
+  <script src="js/newyear.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="img/cup.svg" width="45" height="42" alt="">Narxoz&nbsp;<span>Cup</span></a>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="main-nav"><i></i><i></i><i></i><span class="sr-only">Toggle menu</span></button>
+      <nav class="nav" id="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="events.html" class="active" aria-current="page">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="season-switch" id="snow-toggle" aria-label="New Year decorations" aria-pressed="true">
+          <span data-icon="snowflake" aria-hidden="true"></span><span class="switch-name">New Year</span><span class="switch-track" aria-hidden="true"></span>
+        </button>
+        <button class="theme-btn" id="theme-toggle" aria-label="Switch theme"></button>
+        <button class="btn order-btn" id="order-bar" aria-haspopup="dialog"><span data-icon="bag" aria-hidden="true"></span><span>My order</span><b id="order-count">0</b></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="section bg-butter">
+      <div class="container">
+        <div class="section-head">
+          <h1>Events at the canteen</h1>
+          <p>Join us after class. Every event is free, just reserve your seat.</p>
+        </div>
+        <article class="ticket" aria-label="Next event">
+          <div class="ticket-stub">
+            <p class="ticket-label">Next up</p>
+            <strong class="ticket-day" id="ticket-day">--</strong>
+            <span class="ticket-month" id="ticket-month"></span>
+          </div>
+          <div class="ticket-main">
+            <h2 id="ticket-title">Loading…</h2>
+            <p id="ticket-meta"></p>
+            <div class="countdown" id="countdown" role="timer">
+              <div class="time-box"><strong id="cd-days">00</strong><span>Days</span></div>
+              <div class="time-box"><strong id="cd-hours">00</strong><span>Hours</span></div>
+              <div class="time-box"><strong id="cd-minutes">00</strong><span>Min</span></div>
+              <div class="time-box"><strong id="cd-seconds">00</strong><span>Sec</span></div>
+            </div>
+            <button type="button" class="btn btn--butter" id="ticket-details">View details</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section bg-oat" id="schedule">
+      <div class="container">
+        <div class="section-head">
+          <h2>Plan your week</h2>
+          <p>Save your favourite events or pick a day in the calendar.</p>
+        </div>
+        <div class="planner">
+          <aside class="calendar" aria-label="Events calendar">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" data-step="-1" aria-label="Previous month">&lsaquo;</button>
+              <h3 id="cal-title" aria-live="polite">Calendar</h3>
+              <button type="button" class="cal-nav" data-step="1" aria-label="Next month">&rsaquo;</button>
+            </div>
+            <div class="cal-week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <p class="cal-hint">Days with a dot have events. Click a day to see them.</p>
+          </aside>
+          <div class="planner-main">
+            <div class="event-tools">
+              <div class="tool-row">
+                <label for="event-search">Search</label>
+                <input type="search" id="event-search" placeholder="Find an event" autocomplete="off">
+                <label for="event-category">Category</label>
+                <select id="event-category"><option value="all">All</option><option value="study">Study</option><option value="food">Food</option><option value="music">Music</option><option value="social">Social</option></select>
+                <button type="button" class="chip-btn" id="festive-toggle" aria-pressed="false"><span data-icon="snowflake" aria-hidden="true"></span> New Year</button>
+                <button type="button" class="chip-btn" id="saved-toggle" aria-pressed="false">♥ Saved (0)</button>
+              </div>
+            </div>
+            <p class="status" id="event-status" role="status">Loading…</p>
+            <div class="result-row">
+              <p class="result-count" id="event-count" aria-live="polite"></p>
+              <button type="button" class="link-btn" id="clear-date" hidden>Clear date</button>
+            </div>
+            <ul class="event-list" id="event-list"></ul>
+            <noscript><p class="empty-message">Please turn on JavaScript to see the list of events.</p></noscript>
+            <p class="empty-message" id="event-empty" hidden>No events found. Try another word, category or date.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-olive">
+      <div class="container">
+        <div class="section-head">
+          <h2>Offers for students</h2>
+          <p>Small ways to make your lunch cheaper.</p>
+        </div>
+        <div class="bento">
+          <article class="bento-big">
+            <h3>Student card Tuesday</h3>
+            <p>Show your student card every Tuesday and get 15% off any hot meal.</p>
+            <a class="btn btn--butter" href="contact.html">Ask us how</a>
+          </article>
+          <div class="bento-side">
+            <article class="bento-small tile-butter">
+              <h3>Free tea refill</h3>
+              <p>Order any lunch and your second cup of black tea is on us.</p>
+              <a class="btn" href="menu.html">See the menu</a>
+            </article>
+            <article class="bento-small tile-oat">
+              <h3>Group table</h3>
+              <p>Booking for six or more? We hold a table and a set menu for your group.</p>
+              <a class="btn btn--olive" href="contact.html?topic=group">Book a table</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="event-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button type="button" class="dialog-close" id="dialog-close" aria-label="Close">&times;</button>
+      <img class="dialog-photo" id="dialog-photo" src="img/hero.jpg" alt="">
+      <h2 id="dialog-title">Event details</h2>
+      <p class="event-meta" id="dialog-meta"></p>
+      <p id="dialog-text"></p>
+      <p class="dialog-seats" id="dialog-seats"></p>
+      <form id="reserve-form" novalidate>
+        <div class="field">
+          <label for="r-name">Your name</label>
+          <input type="text" id="r-name" name="name" maxlength="80" autocomplete="name" required>
+          <small class="field-error" id="err-name" aria-live="polite"></small>
+        </div>
+        <div class="field">
+          <label for="r-email">Email</label>
+          <input type="email" id="r-email" name="email" maxlength="120" autocomplete="email" required>
+          <small class="field-error" id="err-email" aria-live="polite"></small>
+        </div>
+        <div class="field">
+          <label for="r-guests">Guests (1 to 10)</label>
+          <input type="number" id="r-guests" name="guests" min="1" max="10" value="1" required>
+          <small class="field-error" id="err-guests" aria-live="polite"></small>
+        </div>
+        <button class="btn" type="submit">Reserve seats</button>
+      </form>
+      <p class="form-success" id="reserve-success" role="status" hidden></p>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="holiday-scene" hidden>
+      <div class="wishes">
+        <p>Happy New Year!</p>
+        <strong>2027</strong>
+        <a class="btn" href="events.html?season=newyear#schedule">Festive events <span data-icon="right" aria-hidden="true"></span></a>
+      </div>
+      <div class="holiday-tree" aria-hidden="true"></div>
+    </div>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="logo" href="index.html"><img src="img/cup.svg" width="45" height="42" alt="">Narxoz&nbsp;<span>Cup</span></a><p>Campus canteen at Narxoz University<br>Zhandosov St 55, Almaty</p></div>
+        <nav aria-label="Footer"><h3>Explore</h3>
+          <a href="menu.html">Menu</a> <a href="about.html">About</a> <a href="events.html">Events</a> <a href="contact.html">Contact</a>
+        </nav>
+        <div><h3>Opening hours</h3><p>Mon–Fri &nbsp; 08:00–19:00<br>Saturday &nbsp; 09:00–15:00<br>Sunday &nbsp; Closed</p></div>
+        <div><h3>Get in touch</h3><a href="mailto:cup@narxoz.kz">cup@narxoz.kz</a><a href="tel:+77470000000">+7 747 000 00 00</a>
+
+        </div>
+      </div>
+      <p class="copyright">© 2026 Narxoz Cup</p>
+    </div>
+  </footer>
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top"><span data-icon="up" aria-hidden="true"></span></button>
+  <dialog class="dialog" id="order-dialog" aria-labelledby="order-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" id="order-close" aria-label="Close"><span data-icon="close" aria-hidden="true"></span></button>
+      <h2 id="order-title">My order</h2>
+      <p id="order-note"></p>
+      <ul class="order-lines" id="order-lines"></ul>
+      <p id="order-savings" hidden></p>
+      <p id="order-total" aria-live="polite"></p>
+      <div class="btn-row">
+        <a class="btn" href="menu.html">Browse menu <span data-icon="right" aria-hidden="true"></span></a>
+        <button class="link-btn" id="order-clear">Clear order</button>
+      </div>
+      <a class="group-link" href="contact.html?topic=group">Ask about a group order</a>
+    </div>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

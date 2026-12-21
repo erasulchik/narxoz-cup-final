@@ -1,0 +1,26 @@
+{
+  "name": "narxoz-cup",
+  "version": "1.0.0",
+  "description": "Website of a university canteen for students and staff: menu, events and a message form. Node.js + Express + PostgreSQL.",
+  "main": "server.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "prepare": "node prepare-local.js",
+    "test": "node --test",
+    "start": "node server.js",
+    "setup": "node database/setup.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  }
+}
