@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: narxoz-cup-final
+    runtime: node
+    region: frankfurt
+    plan: free
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: npm ci
+    # The local entry point listens on loopback. Bind the exported Express app on Render.
+    startCommand: >-
+      npm run setup &&
+      node -e 'const {app}=require("./server.js"); app.listen(Number(process.env.PORT), "0.0.0.0", () => console.log("Narxoz Cup is ready"))'
+    healthCheckPath: /api/events
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: PGHOST
+        fromDatabase:
+          name: narxoz-cup-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: narxoz-cup-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: narxoz-cup-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: narxoz-cup-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: narxoz-cup-db
+          property: password
+databases:
+  - name: narxoz-cup-db
+    region: frankfurt
+    plan: free
+    postgresMajorVersion: "17"
+    databaseName: narxoz_campus
+    ipAllowList: []
